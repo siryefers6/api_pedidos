@@ -23,10 +23,7 @@ async def get_source2(request: Request):
 @app.post('/upload_video')
 async def subir_video(file: UploadFile = File(...), nombre: str = Form(...)):
     os.makedirs("uploads/videos", exist_ok=True)
-    if nombre == 'yeferson':
-        path_archivo = f"uploads/videos/{nombre}_{file.filename}"
-    elif nombre == 'harold':
-        path_archivo = f"uploads/videos2/{nombre}_{file.filename}"
+    path_archivo = f"uploads/videos/{nombre}_{file.filename}"
 
     async with aiofiles.open(path_archivo, "wb") as f:
         content = await file.read()

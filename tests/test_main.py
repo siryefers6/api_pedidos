@@ -71,9 +71,9 @@ def test_upload_video_harold():
     assert response.status_code == 200
     json_data = response.json()
 
-    expected_path = f"uploads/videos2/{nombre_enviado}_{filename}"
+    expected_path = f"uploads/videos/{nombre_enviado}_{filename}"
     assert json_data["mensaje"] == 'Video guardado'
-    assert json_data["archivo"] == 'uploads/videos2/harold_video.mp4'
+    assert json_data["archivo"] == 'uploads/videos/harold_video.mp4'
     assert os.path.exists(expected_path)
 
 def test_get_source1():
