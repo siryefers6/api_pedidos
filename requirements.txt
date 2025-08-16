@@ -1,6 +1,3 @@
-fastapi[all]
 pytest
-sqlmodel
-python-dotenv
-psycopg
-psycopg[binary]
+fastapi[all]
+aiofiles
